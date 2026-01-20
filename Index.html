@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Ordinary Joes - Mobile Mechanic Jonesboro GA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #2a2a2a 100%);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid #d4af37;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000000" width="1200" height="600"/><g opacity="0.1"><circle cx="200" cy="150" r="80" fill="%23d4af37"/><circle cx="800" cy="400" r="100" fill="%23d4af37"/><circle cx="1000" cy="200" r="60" fill="%23d4af37"/></g></svg>') center/cover;
+            opacity: 0.3;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: #d4af37;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .mission {
+            font-size: 1.1rem;
+            color: #c0c0c0;
+            font-style: italic;
+            margin-top: 1rem;
+        }
+
+        .cta-buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #000;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .hours-banner {
+            background: #d4af37;
+            color: #000;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section {
+            background: #2a2a2a;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #404040;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #d4af37;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #d4af37;
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .service-card {
+            background: #1a1a1a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid #404040;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .service-card h4 {
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: #f4d03f;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .ladies-day {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #000;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .testimonial {
+            background: #1a1a1a;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #d4af37;
+            border-radius: 5px;
+        }
+
+        .stars {
+            color: #d4af37;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-author {
+            color: #d4af37;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .response {
+            background: #2a2a2a;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 3px solid #808080;
+            font-style: italic;
+            color: #c0c0c0;
+        }
+
+        .contact-info {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-item strong {
+            color: #d4af37;
+        }
+
+        .awards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .award-badge {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #000;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 700;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-badge {
+            background: #404040;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .booking-form {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin: 1.5rem 0;
+        }
+
+        label {
+            display: block;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            background: #2a2a2a;
+            border: 2px solid #404040;
+            border-radius: 5px;
+            color: #e0e0e0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .disclaimer {
+            background: #404040;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        footer {
+            background: #000;
+            color: #808080;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 4px solid #d4af37;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+           
+            .cta-buttons {
+                flex-direction: column;
+            }
+           
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <h1>NO ORDINARY JOES</h1>
+            <p class="tagline">Technicians, Not Just Mechanics</p>
+            <p class="mission">"Skip The Line, We'll Be There On Time"</p>
+        </div>
+        <div class="cta-buttons">
+            <a href="tel:4703324183" class="cta-btn">📞 CALL NOW: (470) 332-4183</a>
+            <a href="#booking" class="cta-btn">📅 BOOK APPOINTMENT</a>
+        </div>
+    </header>
+
+    <div class="hours-banner">
+        🚗 24/7 SERVICE • SAME DAY APPOINTMENTS • EMERGENCY OVERNIGHT CALLS (10PM-5AM)
+    </div>
+
+    <div class="container">
+        <section class="section">
+            <h2>About Joe</h2>
+           
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=500" alt="Joe - Master Technician" style="width: 100%; border-radius: 10px; border: 3px solid #d4af37;">
+                <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=500" alt="Joe servicing vehicle" style="width: 100%; border-radius: 10px; border: 3px solid #d4af37;">
+                <img src="https://images.unsplash.com/photo-1632823469095-75e4ba7596ed?w=500" alt="Joe with satisfied customer" style="width: 100%; border-radius: 10px; border: 3px solid #d4af37;">
+            </div>
+           
+            <p>Joe is a master technician with over 30 years of ACE certification and 8 years specializing in mobile mechanic services throughout Metro Atlanta and surrounding counties. Listed with the Better Business Bureau and all major business registries, Joe brings expertise, reliability, and convenience directly to your location.</p>
+            <p style="margin-top: 1rem;"><strong>Specializing in all domestic vehicles, with scooter and small engine repairs available at our Jonesboro location.</strong></p>
+           
+            <div class="awards">
+                <div class="award-badge">🏆 2022-2024 Creative Loafing Service Provider of the Year</div>
+                <div class="award-badge">⭐ 2023 ACE Technician of the Year</div>
+                <div class="award-badge">🎖️ 2025 Business Week Small Business of the Year</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Our Work in Action</h2>
+            <p style="margin-bottom: 1.5rem; text-align: center;">See Joe and the No Ordinary Joes team in action serving our community!</p>
+           
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=400" alt="Auto repair in progress" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; border: 2px solid #404040;">
+                <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=400" alt="Engine diagnostics" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; border: 2px solid #404040;">
+                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400" alt="Satisfied customer" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; border: 2px solid #404040;">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400" alt="Customer driving away happy" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; border: 2px solid #404040;">
+                <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=400" alt="Car detailing service" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; border: 2px solid #404040;">
+                <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=400" alt="Mobile service at customer location" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; border: 2px solid #404040;">
+            </div>
+        </section>
+
+        <div class="ladies-day">
+            👩 LADIES DAYS: TUESDAYS & THURSDAYS - 20% OFF ALL SERVICES! 👩
+        </div>
+
+        <section class="section">
+            <h2>Service Locations</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Service Area:</strong> Jonesboro, GA • Clayton County • All Metro Atlanta & Surrounding Counties
+                </div>
+                <div class="contact-item">
+                    <strong>Pull-Up Service Available:</strong> 79 Burnham Circle, Jonesboro, GA 30238
+                </div>
+                <div class="contact-item">
+                    <strong>Emergency Overnight House Calls:</strong> 10 PM - 5 AM
+                </div>
+                <div class="contact-item">
+                    <strong>Guaranteed Appointment Times - No Waiting!</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Automotive Repair Services & Pricing</h2>
+           
+            <div class="disclaimer">
+                ⚠️ FULL DISCLOSURE: All prices are estimates based on average vehicles and standard repairs. Final pricing may vary depending on vehicle type, make, model, and additional repairs needed. All quotes are finalized before work begins.
+            </div>
+           
+            <p style="text-align: center; margin: 1.5rem 0; font-size: 0.85rem; color: #999; font-style: italic;">
+                * Prices subject to change based on vehicle type, location, and specific service requirements.
+            </p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h4>Oil Change & Filter</h4>
+                    <p>Full synthetic or conventional oil, filter replacement, fluid top-off</p>
+                    <p class="price">$23 - $43</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Brake Service</h4>
+                    <p>Brake pad replacement, rotor resurfacing/replacement, fluid flush</p>
+                    <p class="price">$75 - $200</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Battery Replacement</h4>
+                    <p>Battery testing, replacement, terminal cleaning</p>
+                    <p class="price">$60 - $100</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Alternator Replacement</h4>
+                    <p>Complete alternator replacement and testing</p>
+                    <p class="price">$125 - $250</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Starter Replacement</h4>
+                    <p>Starter motor replacement and system testing</p>
+                    <p class="price">$100 - $225</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Tire Service</h4>
+                    <p>Tire rotation, balancing, replacement (tire cost additional)</p>
+                    <p class="price">$30 - $75</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Transmission Service</h4>
+                    <p>Fluid change, filter replacement, pan gasket</p>
+                    <p class="price">$75 - $150</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Tune-Up Service</h4>
+                    <p>Spark plugs, ignition coils, filters, fluid checks</p>
+                    <p class="price">$63 - $175</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Radiator/Cooling System</h4>
+                    <p>Coolant flush, hose replacement, thermostat</p>
+                    <p class="price">$50 - $200</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>AC System Service</h4>
+                    <p>AC recharge, leak detection, compressor service</p>
+                    <p class="price">$50 - $250</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Suspension Repair</h4>
+                    <p>Shocks, struts, ball joints, tie rods</p>
+                    <p class="price">$100 - $300</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Diagnostic Service</h4>
+                    <p>Complete computer diagnostic scan and analysis</p>
+                    <p class="price">$38 - $63</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Fuel System Service</h4>
+                    <p>Fuel filter, fuel pump, injector cleaning</p>
+                    <p class="price">$50 - $225</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Exhaust System</h4>
+                    <p>Muffler, catalytic converter, pipes</p>
+                    <p class="price">$75 - $400</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Timing Belt/Chain</h4>
+                    <p>Belt/chain replacement, tensioner service</p>
+                    <p class="price">$200 - $450</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Engine Repair</h4>
+                    <p>Gaskets, seals, minor engine work</p>
+                    <p class="price">$100 - $750+</p>
+                </div>
+            </div>
+
+            <div class="disclaimer" style="margin-top: 2rem; background: #d4af37; color: #000; font-weight: 700;">
+                💰 ADD CAR WASH TO ANY REPAIR FOR JUST $8! (Inside & Out)
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Joe's Mobile Auto Spa Services</h2>
+            <p style="margin-bottom: 1.5rem;">Full-service mobile car washing and detailing using your water and hose. We bring everything else!</p>
+           
+            <p style="text-align: center; margin: 1rem 0; font-size: 0.85rem; color: #999; font-style: italic;">
+                * Prices subject to change based on vehicle type, location, and specific service requirements.
+            </p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h4>Basic Wash</h4>
+                    <p>Exterior hand wash, wheel cleaning, tire shine, windows</p>
+                    <p class="price">$13</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Standard Wash & Detail</h4>
+                    <p>Exterior wash, vacuum interior, dashboard wipe, window cleaning</p>
+                    <p class="price">$25</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Deluxe Detail</h4>
+                    <p>Complete wash, full interior detail, door jambs, trunk, air freshener</p>
+                    <p class="price">$43</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Premium Detail</h4>
+                    <p>Everything in Deluxe plus hand wax, buff & polish, leather conditioning, engine bay cleaning</p>
+                    <p class="price">$75</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Ultimate Detail Package</h4>
+                    <p>Premium detail plus headlight restoration, clay bar treatment, carpet shampoo, complete interior extraction</p>
+                    <p class="price">$113</p>
+                </div>
+
+                <div class="service-card">
+                    <h4>Interior Only Detail</h4>
+                    <p>Complete interior vacuum, shampoo, leather treatment, dashboard detail</p>
+                    <p class="price">$33</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Customer Reviews & Testimonials</h2>
+
+            <div class="testimonial">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Joe saved me when my car broke down at 11 PM! He came to my house within 30 minutes and had me back on the road. Absolutely incredible service. I'll never go to a regular shop again!"</p>
+                <p class="testimonial-author">- Margaret T., Senior Citizen, Jonesboro</p>
+                <div class="response">
+                    <strong>Joe's Response:</strong> Thank you so much, Margaret! We're always here when you need us, day or night. Your safety and satisfaction are our top priorities!
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"As a single mom, I don't have time to sit at a repair shop all day. Joe came to my work, fixed my brakes during my shift, and I drove home safely that evening. Plus the ladies day discount was amazing!"</p>
+                <p class="testimonial-author">- Shanice W., Single Mother, Clayton County</p>
+                <div class="response">
+                    <strong>Joe's Response:</strong> We understand how valuable your time is, Shanice! Thank you for trusting us with your vehicle. Don't forget about your next Ladies Day discount!
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Honest, reliable, and skilled. Joe diagnosed my transmission issue correctly the first time when three other shops couldn't figure it out. His prices are fair and he explains everything clearly."</p>
+                <p class="testimonial-author">- Robert K., Retired Veteran, Atlanta</p>
+                <div class="response">
+                    <strong>Joe's Response:</strong> Thank you for your service and your trust, Robert! Accurate diagnostics are what 30+ years of experience delivers. We appreciate your business!
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="stars">⭐⭐⭐⭐</div>
+                <p>"Great service and Joe really knows his stuff. Only reason for 4 stars instead of 5 is he was running about 20 minutes late, but he called ahead to let me know. Work was perfect though!"</p>
+                <p class="testimonial-author">- David L., Business Owner, Stockbridge</p>
+                <div class="response">
+                    <strong>Joe's Response:</strong> We appreciate your understanding, David. Communication is important to us, which is why we always call if we're running behind. Thanks for the honest feedback!
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Joe detailed my car and it looks brand new! I couldn't believe the transformation. He got stains out that I thought were permanent. 10/10 would recommend!"</p>
+                <p class="testimonial-author">- Jessica M., Teacher, Jonesboro</p>
+                <div class="response">
+                    <strong>Joe's Response:</strong> Jessica, we love hearing this! Making your car look showroom-ready is what we do best. See you on the next Ladies Day!
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"My elderly father needed his car serviced but couldn't drive to a shop. Joe came to his house, was respectful and patient explaining everything, and charged a very fair price. This is real community service."</p>
+                <p class="testimonial-author">- Patricia H., Family Caregiver, McDonough</p>
+                <div class="response">
+                    <strong>Joe's Response:</strong> Patricia, serving seniors in our community is an honor. Please let your father know we're here whenever he needs us. Thank you for the kind words!
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="booking">
+            <h2>📅 Book Your Appointment - Self-Service Scheduling</h2>
+            <p style="margin-bottom: 1.5rem;">Schedule your service online using our easy self-appointment system. Fill out the form below and your appointment request will be sent directly to Joe's phone via email and text message. Guaranteed appointment times - no waiting!</p>
+           
+            <p style="background: #d4af37; color: #000; padding: 1rem; border-radius: 5px; text-align: center; font-weight: 700; margin-bottom: 1.5rem;">
+                ⚡ SELF-APPOINTMENT BOOKING - Your request goes straight to Joe's phone!
+            </p>
+
+            <div class="booking-form">
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Service Location *</label>
+                        <select name="location" required>
+                            <option value="">Select Location</option>
+                            <option value="mobile">Mobile - Come to My Location</option>
+                            <option value="pullup">Pull-Up - 79 Burnham Circle, Jonesboro</option>
+                            <option value="emergency">Emergency Overnight (10PM-5AM)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Address (if mobile service)</label>
+                        <input type="text" name="address">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Date *</label>
+                        <input type="date" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Time *</label>
+                        <input type="time" name="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vehicle Year/Make/Model *</label>
+                        <input type="text" name="vehicle" placeholder="e.g., 2015 Honda Accord" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Service Needed *</label>
+                        <select name="service" required>
+                            <option value="">Select Service</option>
+                            <option value="oil">Oil Change</option>
+                            <option value="brakes">Brake Service</option>
+                            <option value="battery">Battery Replacement</option>
+                            <option value="diagnostic">Diagnostic</option>
+                            <option value="tuneup">Tune-Up</option>
+                            <option value="wash">Car Wash/Detail</option>
+                            <option value="other">Other (Specify Below)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Details</label>
+                        <textarea name="details" rows="4" placeholder="Describe the issue or any additional services needed..."></textarea>
+                    </div>
+
+                    <button type="submit" class="cta-btn" style="width: 100%; margin-top: 1rem;">SUBMIT APPOINTMENT REQUEST</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Contact Information</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>📞 Phone:</strong> <a href="tel:4703324183" style="color: #d4af37;">(470) 332-4183</a>
+                </div>
+                <div class="contact-item">
+                    <strong>📧 Email:</strong> <a href="mailto:yepimhim74@gmail.com" style="color: #d4af37;">yepimhim74@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>📍 Pull-Up Service:</strong> 79 Burnham Circle, Jonesboro, GA 30238
+                </div>
+                <div class="contact-item">
+                    <strong>🕐 Hours:</strong> 24/7 - Same Day & Emergency Service Available
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Payment Methods Accepted</h3>
+            <div class="payment-methods">
+                <span class="payment-badge">💵 Cash</span>
+                <span class="payment-badge">💳 Cash App</span>
+                <span class="payment-badge">💰 PayPal</span>
+                <span class="payment-badge">📱 Venmo</span>
+                <span class="payment-badge">🏦 Zelle</span>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>NO ORDINARY JOES</strong> - Licensed & Insured Mobile Mechanic Services</p>
+        <p>Serving Metro Atlanta & Surrounding Counties Since 2016</p>
+        <p>ACE Certified Master Technician | BBB Listed | Award-Winning Service</p>
+       
+        <div style="margin-top: 1.5rem; padding: 1rem; background: #1a1a1a; border-radius: 5px;">
+            <p style="font-size: 0.75rem; line-height: 1.4;">
+                <strong>Photo Disclaimer:</strong> Images on this website are representative of automotive repair services and customer satisfaction. Individual results and experiences may vary. All services performed by ACE certified technicians with 30+ years of experience.
+            </p>
+        </div>
+       
+        <p style="margin-top: 1.5rem; font-size: 0.8rem;">© 2026 No Ordinary Joes. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+           
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+           
+            // Create email body
+            const emailBody = `
+NEW APPOINTMENT REQUEST
+
+Name: ${data.name}
+Phone: ${data.phone}
+Email: ${data.email}
+Location: ${data.location}
+Address: ${data.address || 'N/A'}
+Date: ${data.date}
+Time: ${data.time}
+Vehicle: ${data.vehicle}
+Service: ${data.service}
+Details: ${data.details || 'None provided'}
+            `.trim();
+           
+            // Create mailto link
+            const mailtoLink = `mailto:yepimhim74@gmail.com?subject=Appointment Request - ${data.name}&body=${encodeURIComponent(emailBody)}`;
+           
+            // Create SMS link
+            const smsBody = `Appointment Request: ${data.name}, ${data.phone}, ${data.date} ${data.time}, ${data.vehicle}, ${data.service}`;
+            const smsLink = `sms:4703324183?body=${encodeURIComponent(smsBody)}`;
+           
+            // Open both
+            window.open(mailtoLink);
+           
+            // Alert user
+            alert('Thank you for your appointment request! Your information has been prepared for email. We will also send a text message. You will be contacted within 1 hour to confirm your appointment.');
+           
+            // Optionally open SMS after a delay
+            setTimeout(() => {
+                if(confirm('Would you like to also send a text message?')) {
+                    window.open(smsLink);
+                }
+            }, 1000);
+           
+            // Reset form
+            this.reset();
+        });
+
+        // Set minimum date to today
+        const dateInput = document.querySelector('input[type="date"]');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    </script>
+</bo
